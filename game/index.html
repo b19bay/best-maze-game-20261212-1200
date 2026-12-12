@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TIDELOCK — outrun the flood through 9 drowning lock-mazes</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <header id="hud">
+    <div id="brand">
+      <div id="brand-mark" aria-hidden="true"></div>
+      <div>
+        <h1>TIDELOCK</h1>
+        <p id="level-line">Lock 1 of 9 · Gullwing Sluice</p>
+      </div>
+    </div>
+    <div class="hud-stat"><span class="hud-label">Time</span><span id="hud-time" class="hud-value">0:00.0</span></div>
+    <div class="hud-stat"><span class="hud-label">Steps</span><span id="hud-steps" class="hud-value">0</span></div>
+    <div class="hud-stat"><span class="hud-label">Sluices</span><span id="hud-sluices" class="hud-value">2 ready</span></div>
+    <div id="tide-box">
+      <span class="hud-label">Tide</span>
+      <div id="tide-track"><div id="tide-fill"></div><div id="tide-marker"></div></div>
+      <span id="hud-tide" class="hud-value">0%</span>
+    </div>
+    <div id="hud-buttons">
+      <button id="btn-pause" type="button" title="Pause (P)">Pause</button>
+      <button id="btn-restart" type="button" title="Restart level (R)">Restart</button>
+      <button id="btn-mute" type="button" title="Mute (M)">Sound on</button>
+    </div>
+  </header>
+
+  <main id="stage">
+    <section id="board-wrap">
+      <canvas id="board" width="920" height="664"></canvas>
+      <div id="overlay"></div>
+      <div id="toast" role="status"></div>
+    </section>
+
+    <aside id="side">
+      <section class="panel" id="chart-panel">
+        <h2>Chart-map <span id="chart-pct">0% charted</span></h2>
+        <canvas id="chart" width="272" height="168"></canvas>
+        <p class="panel-note">Corridors ink in as you walk them. The amber diamond is the lock gate.</p>
+      </section>
+
+      <section class="panel" id="keeper-panel">
+        <h2>Lock-keeper's log</h2>
+        <p id="keeper-log">The tide comes in through the entrance and floods the maze behind you. Reach the lit lock gate before your boots fill.</p>
+        <div id="soak-row">
+          <span class="hud-label">Boots</span>
+          <div id="soak-track"><div id="soak-fill"></div></div>
+          <span id="soak-text">dry</span>
+        </div>
+      </section>
+
+      <section class="panel" id="controls-panel">
+        <h2>Controls</h2>
+        <ul>
+          <li><b>WASD / arrows</b> — walk the corridors</li>
+          <li><b>Click a corridor</b> — chart a course there</li>
+          <li><b>E or click a wheel</b> — turn a sluice wheel: drains its quarter of the maze and holds the tide</li>
+          <li><b>P</b> pause · <b>R</b> restart · <b>M</b> mute</li>
+        </ul>
+      </section>
+
+      <section class="panel" id="locks-panel">
+        <h2>Nine locks</h2>
+        <div id="level-grid"></div>
+        <p class="panel-note" id="campaign-line">Clear a lock to open the next. Faster tide, bigger maze, narrower dry windows.</p>
+      </section>
+    </aside>
+  </main>
+
+  <footer id="foot">
+    <span id="foot-left">A maze that floods behind you — wrong turns are paid for in dry ground.</span>
+    <span id="foot-right">9 locks · 16 sluice wheels · 1 rising tide</span>
+  </footer>
+</div>
+
+<script src="src/random.js"></script>
+<script src="src/levels.js"></script>
+<script src="src/maze-gen.js"></script>
+<script src="src/tide.js"></script>
+<script src="src/player.js"></script>
+<script src="src/chart-map.js"></script>
+<script src="src/audio.js"></script>
+<script src="src/render.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>
